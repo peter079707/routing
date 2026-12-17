@@ -485,4 +485,174 @@ if(bar){var fs=btn('fsB','⛶ Layar penuh','Layar penuh (nyaman di tablet)',func
  (mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place));place();name();setTimeout(name,500)
 })();
 </script>
+<style id="fx-css">
+/* ===== FX — gerak lembut: tombol, kartu, skeleton, parallax, pinned ===== */
+:root{--fx-ease:cubic-bezier(.22,.8,.3,1);--fx-sh:rgba(30,45,70,.34)}
+@keyframes fxsh{to{transform:translateX(100%)}}
+@keyframes fxrip{from{transform:translate(-50%,-50%) scale(0);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes fxfloat{0%,100%{translate:0 0}50%{translate:16px -12px}}
+
+/* skeleton shimmer */
+.fx-skel{position:relative;overflow:hidden;background:#e4ebf3;border-radius:8px;color:transparent!important}
+.fx-skel *{visibility:hidden}
+.fx-skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:fxsh 1.5s ease-in-out infinite}
+.fx-sk{position:absolute;inset:0;z-index:3;background:var(--bg,#edf1f6);padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:opacity .25s ease}
+.fx-sk.out{opacity:0;pointer-events:none}
+.fx-sk .h{height:56px;border-radius:14px;flex:0 0 auto}
+.fx-sk .r{display:flex;gap:12px;flex:0 0 auto}
+.fx-sk .c{flex:1;height:78px;border-radius:14px}
+.fx-sk .t{flex:1;min-height:140px;background:var(--surface,#fff);border:1px solid var(--line,#d3dce8);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.fx-sk .t .fx-skel{height:14px;border-radius:7px;flex:0 0 auto}
+
+/* ripple tombol */
+.fx-rip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.fx-rip i{position:absolute;border-radius:50%;background:currentColor;transform:translate(-50%,-50%) scale(0);animation:fxrip .6s ease-out forwards}
+
+/* pinned section */
+.fx-pin{position:sticky;top:0;z-index:30;transition:box-shadow .25s ease,background-color .25s ease}
+.fx-pin.is-stuck{box-shadow:0 10px 22px -14px var(--fx-sh)}
+nav.tabs#tabs.fx-pin{background:var(--bg,#edf1f6)}
+.fx-sent{height:1px;margin:0 0 -1px;pointer-events:none}
+
+@media (prefers-reduced-motion:no-preference){
+  /* tombol */
+  button,.btn,.upload-btn{transition:translate .2s var(--fx-ease),scale .15s var(--fx-ease),box-shadow .2s var(--fx-ease),filter .2s,background-color .2s,border-color .2s,color .2s}
+  button:active:not(:disabled),.btn:active,.upload-btn:active{scale:.97;translate:0 0}
+  /* kartu */
+  .info-card,.stat,.help-card,.dropzone,.fx-card{transition:translate .25s var(--fx-ease),box-shadow .25s var(--fx-ease),border-color .25s ease}
+  /* ikon tab di header */
+  #tabs button .ti{transition:transform .25s var(--fx-ease)}
+  /* parallax header */
+  #bar:after{transition:transform .35s var(--fx-ease);transform:translate3d(calc(var(--fx-mx,0)*-18px),calc(var(--fx-my,0)*-10px),0)}
+  header.top:after{transition:transform .35s var(--fx-ease);transform:translate3d(calc(var(--fx-mx,0)*-16px),calc(var(--fx-py,0)*.55px + var(--fx-my,0)*-8px),0)}
+  /* parallax layar login */
+  #lg .bx{position:relative;z-index:1;transition:transform .25s ease-out;transform:perspective(900px) rotateY(calc(var(--mx,0)*3deg)) rotateX(calc(var(--my,0)*-3deg))}
+  #lg .fx-pxl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  #lg .fx-pxl i{position:absolute;border-radius:50%;will-change:transform}
+  #lg .fx-pxl .a{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle,rgba(244,162,27,.2),transparent 66%);transform:translate3d(calc(var(--mx,0)*-26px),calc(var(--my,0)*-18px),0)}
+  #lg .fx-pxl .b{width:620px;height:620px;right:-200px;bottom:-240px;background:radial-gradient(circle,rgba(15,98,214,.3),transparent 66%);transform:translate3d(calc(var(--mx,0)*34px),calc(var(--my,0)*24px),0)}
+  #lg .fx-pxl .c{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(159,182,211,.22);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-8px),0)}
+  #lg .fx-pxl .c circle{fill:rgba(244,162,27,.5);stroke:none}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  #lg .fx-pxl .a{animation:fxfloat 14s ease-in-out infinite}
+  #lg .fx-pxl .b{animation:fxfloat 18s ease-in-out infinite reverse}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  button:hover:not(:disabled):not([role=tab]),.btn:hover:not(:disabled),.upload-btn:hover{translate:0 -1px;box-shadow:0 6px 14px -8px var(--fx-sh);filter:brightness(1.03)}
+  nav button:hover:not(:disabled):not([role=tab]){translate:2px 0;box-shadow:none;filter:none}
+  .info-card:hover,.stat:hover,.help-card:hover,.dropzone:hover,.fx-card:hover{translate:0 -3px;box-shadow:0 14px 28px -16px var(--fx-sh);border-color:rgba(15,98,214,.35)}
+  #tabs button:hover .ti{transform:translateY(-2px) rotate(-5deg)}
+  #tabs button.on:hover .ti{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-skel::after{animation:none;display:none}
+  .fx-rip{display:none}
+}
+</style>
+<script id="fx-js">
+(function(){
+ if(window.FX)return;
+ var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ function css(){var s=document.getElementById('fx-css');return s?s.textContent:''}
+
+ /* ripple lembut saat tombol ditekan */
+ function ripple(doc){
+  doc.addEventListener('pointerdown',function(e){
+   if(RM||(e.button&&e.button>0))return;
+   var t=e.target;if(!t||!t.closest)return;
+   var b=t.closest('button,.btn,.upload-btn');
+   if(!b||b.disabled)return;
+   var w=doc.defaultView;
+   if(w.getComputedStyle(b).position==='static')b.style.position='relative';
+   var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+   var box=doc.createElement('span'),i=doc.createElement('i');box.className='fx-rip';
+   i.style.cssText='left:'+(e.clientX-r.left)+'px;top:'+(e.clientY-r.top)+'px;width:'+d+'px;height:'+d+'px';
+   box.appendChild(i);b.appendChild(box);setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},650);
+  },true);
+ }
+
+ /* pinned: elemen sticky diberi bayangan saat benar-benar menempel */
+ function pins(doc){
+  var els=[].slice.call(doc.querySelectorAll('.fx-pin,nav.tabs#tabs'));
+  els.forEach(function(el){
+   el.classList.add('fx-pin');
+   if(!('IntersectionObserver' in doc.defaultView))return;
+   var s=doc.createElement('div');s.className='fx-sent';el.parentNode.insertBefore(s,el);
+   new doc.defaultView.IntersectionObserver(function(en){
+    var x=en[0];el.classList.toggle('is-stuck',!x.isIntersecting&&x.boundingClientRect.top<0);
+   },{threshold:[0,1]}).observe(s);
+  });
+ }
+
+ /* parallax header: ikut pointer & scroll (ringan, via rAF) */
+ function head(doc){
+  if(RM)return;var w=doc.defaultView,root=doc.documentElement,raf=0,mx=0,my=0;
+  function paint(){raf=0;root.style.setProperty('--fx-mx',mx.toFixed(3));root.style.setProperty('--fx-my',my.toFixed(3));
+   root.style.setProperty('--fx-py',Math.min(w.scrollY||0,240).toFixed(1))}
+  function ask(){if(!raf)raf=w.requestAnimationFrame(paint)}
+  doc.addEventListener('pointermove',function(e){mx=e.clientX/w.innerWidth*2-1;my=e.clientY/w.innerHeight*2-1;ask()},{passive:true});
+  w.addEventListener('scroll',ask,{passive:true});
+ }
+
+ function apply(doc){
+  if(!doc||doc.__fx||!doc.head)return;doc.__fx=1;
+  if(!doc.getElementById('fx-css')){var st=doc.createElement('style');st.id='fx-css';st.textContent=css();doc.head.appendChild(st)}
+  ripple(doc);head(doc);
+  try{pins(doc)}catch(e){}
+ }
+
+ /* skeleton helper: FX.skel(elemen, jumlahBaris) */
+ function skel(el,n){
+  if(!el)return function(){};
+  var old=el.innerHTML;n=n||6;var h='';
+  for(var i=0;i<n;i++)h+='<div class="fx-skel" style="height:14px;margin:12px 0;width:'+(55+((i*17)%40))+'%"></div>';
+  el.innerHTML=h;return function(){el.innerHTML=old};
+ }
+ window.FX={apply:apply,skel:skel};
+
+ /* ---- khusus halaman utama ---- */
+ apply(document);
+
+ function skeletonBox(){
+  var d=document.createElement('div');d.className='fx-sk';d.setAttribute('aria-hidden','true');
+  var rows='';for(var i=0;i<9;i++)rows+='<div class="fx-skel" style="width:'+(60+((i*13)%36))+'%"></div>';
+  d.innerHTML='<div class="fx-skel h"></div><div class="r"><div class="fx-skel c"></div><div class="fx-skel c"></div><div class="fx-skel c"></div></div><div class="t">'+rows+'</div>';
+  return d;
+ }
+ var stage=document.getElementById('stage');
+ if(stage&&window.MutationObserver){
+  new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(f){
+   if(f.tagName!=='IFRAME')return;
+   var done=false;
+   f.addEventListener('load',function(){done=true;try{apply(f.contentDocument)}catch(e){}});
+   requestAnimationFrame(function(){
+    if(done||!f.classList.contains('on'))return;
+    var s=skeletonBox();stage.appendChild(s);
+    f.addEventListener('load',function(){s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},300)},{once:true});
+   });
+  })})}).observe(stage,{childList:true});
+  /* iframe yang sudah dibuat sebelum modul ini aktif (tab pertama) */
+  [].forEach.call(stage.querySelectorAll('iframe'),function(f){
+   var go=function(){try{apply(f.contentDocument)}catch(e){}};
+   f.addEventListener('load',go);
+   try{var d=f.contentDocument;if(d&&d.readyState==='complete'&&d.body&&d.body.children.length)go()}catch(e){}
+  });
+ }
+
+ /* parallax layar login */
+ var lg=document.getElementById('lg');
+ if(lg&&!lg.querySelector('.fx-pxl')){
+  var L=document.createElement('div');L.className='fx-pxl';L.setAttribute('aria-hidden','true');
+  L.innerHTML='<i class="a"></i><i class="b"></i><svg class="c" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><path d="M-20 380C120 300 200 420 340 340S560 200 680 260 800 180 840 120"/><circle cx="340" cy="340" r="6"/><circle cx="680" cy="260" r="6"/></svg>';
+  lg.insertBefore(L,lg.firstChild);
+  if(!RM){
+   var tx=0,ty=0,cx=0,cy=0,raf=0;
+   var loop=function(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;lg.style.setProperty('--mx',cx.toFixed(3));lg.style.setProperty('--my',cy.toFixed(3));
+    raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(loop):0};
+   lg.addEventListener('pointermove',function(e){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+  }
+ }
+})();
+</script>
 </body></html>
